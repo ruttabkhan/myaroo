@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#180f19">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>To My Favorite Person</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&family=Pinyon+Script&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body class="locked">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path
+          d="M12 21s-7.5-4.6-9.6-9.3C.9 8.1 3 4.5 6.6 4.5c2 0 3.5 1 5.4 3 1.9-2 3.4-3 5.4-3 3.6 0 5.7 3.6 4.2 7.2C19.5 16.4 12 21 12 21z"
+          fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-comment" viewBox="0 0 24 24">
+        <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5z" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-send" viewBox="0 0 24 24">
+        <path d="M21.5 3 2.5 10.5l7.5 3 3 7.5zM10 13.5 21.5 3" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-save" viewBox="0 0 24 24">
+        <path d="M6 3.5h12v17l-6-4.5-6 4.5z" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linejoin="round" />
+      </symbol>
+      <clipPath id="heart-clip" clipPathUnits="objectBoundingBox">
+        <path
+          d="M0.5,0.92 C0.15,0.68 0,0.45 0,0.28 C0,0.12 0.13,0 0.28,0 C0.39,0 0.46,0.06 0.5,0.14 C0.54,0.06 0.61,0 0.72,0 C0.87,0 1,0.12 1,0.28 C1,0.45 0.85,0.68 0.5,0.92 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+  <div id="lock" role="dialog" aria-modal="true" aria-label="Enter the secret code">
+    <div class="lock-ambient" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="lock-card">
+      <div class="lock-characters" id="lockCharacters" aria-hidden="true">
+        <div class="lock-char lock-teddy">
+          <svg viewBox="0 0 80 88" aria-hidden="true">
+            <g class="teddy-ears">
+              <circle cx="20" cy="22" r="11" fill="#c58962" />
+              <circle cx="20" cy="22" r="6" fill="#f7d6c4" />
+              <circle cx="60" cy="22" r="11" fill="#c58962" />
+              <circle cx="60" cy="22" r="6" fill="#f7d6c4" />
+            </g>
+            <ellipse cx="40" cy="65" rx="19" ry="17" fill="#c58962" />
+            <ellipse cx="40" cy="66" rx="11.5" ry="11" fill="#fae6d3" />
+            <g class="teddy-arm">
+              <ellipse cx="19" cy="56" rx="6.5" ry="9" transform="rotate(-34 19 56)" fill="#d49b72" />
+              <circle cx="16.5" cy="51.5" r="2.8" fill="#fae6d3" opacity=".75" />
+            </g>
+            <ellipse cx="58" cy="62" rx="6.5" ry="8.5" transform="rotate(24 58 62)" fill="#d49b72" />
+            <ellipse cx="28" cy="80" rx="7.5" ry="5" fill="#b97d56" />
+            <ellipse cx="52" cy="80" rx="7.5" ry="5" fill="#b97d56" />
+            <ellipse cx="28" cy="80" rx="4" ry="2.5" fill="#fae6d3" />
+            <ellipse cx="52" cy="80" rx="4" ry="2.5" fill="#fae6d3" />
+            <path class="teddy-heart" d="M44 63c0-3 4-4.5 6-1.5 2-3 6-1.5 6 1.5 0 4.2-6 8.2-6 8.2s-6-4-6-8.2z" fill="#ff6b93" />
+            <ellipse cx="40" cy="34" rx="23" ry="20" fill="#d49b72" />
+            <ellipse cx="40" cy="40" rx="10" ry="7.5" fill="#fae6d3" />
+            <ellipse cx="40" cy="37" rx="3.4" ry="2.3" fill="#4a2729" />
+            <path d="M40 39.5v2.2M36.5 42.5q3.5 3 7 0" fill="none" stroke="#4a2729" stroke-width="1.6" stroke-linecap="round" />
+            <ellipse cx="24" cy="38" rx="4" ry="2.4" fill="#ff8fab" opacity=".75" />
+            <ellipse cx="56" cy="38" rx="4" ry="2.4" fill="#ff8fab" opacity=".75" />
+            <g class="char-eyes">
+              <circle cx="30" cy="31" r="2.8" fill="#241122" />
+              <circle cx="29" cy="30" r="1" fill="#fff" />
+              <circle cx="50" cy="31" r="2.8" fill="#241122" />
+              <circle cx="49" cy="30" r="1" fill="#fff" />
+            </g>
+          </svg>
+        </div>
+        <div class="lock-badge" id="lockBadge" aria-hidden="true">
+          <span class="lock-ring"></span>
+          <span class="lock-sparks"><i>♡</i><i>✦</i><i>♡</i><i>✧</i><i>♡</i><i>✦</i></span>
+          <svg class="lock-icon" viewBox="0 0 48 56" aria-hidden="true">
+            <path class="shackle" d="M14 26V17a10 10 0 0 1 20 0v9" fill="none" stroke="currentColor" stroke-width="3.5"
+              stroke-linecap="round" />
+            <rect x="6" y="26" width="36" height="26" rx="6" fill="currentColor" />
+            <circle cx="24" cy="38" r="3.5" fill="#2a1030" />
+            <path d="M24 40v6" stroke="#2a1030" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="lock-char lock-girl">
+          <span class="girl-heart">♡</span>
+          <svg viewBox="0 0 80 92" aria-hidden="true">
+            <circle cx="20" cy="21" r="9.5" fill="#4c2639" />
+            <circle cx="60" cy="21" r="9.5" fill="#4c2639" />
+            <circle cx="24.5" cy="26" r="3.5" fill="#ff7aa2" />
+            <circle cx="55.5" cy="26" r="3.5" fill="#ff7aa2" />
+            <path d="M18 38c0-14 9-23 22-23s22 9 22 23v14c0 4-5 6-10 4H28c-5 2-10 0-10-4z" fill="#4c2639" />
+            <rect x="36" y="53" width="8" height="8" rx="3" fill="#ffd4be" />
+            <path d="M25 62c0-4 6-6 15-6s15 2 15 6l4 22H21z" fill="#ff7aa2" />
+            <path d="M32 57l8 6 8-6" fill="none" stroke="#fff4ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M37 71c0-1.6 2-2.4 3-.8 1-1.6 3-.8 3 .8 0 2.2-3 4.2-3 4.2s-3-2-3-4.2z" fill="#fff4ea" />
+            <path d="M27 62c-5 5-6 11-4 16" fill="none" stroke="#ff7aa2" stroke-width="6.5" stroke-linecap="round" />
+            <circle cx="23" cy="78.5" r="3.8" fill="#ffdcc8" />
+            <g class="girl-arm">
+              <path d="M53 62c6-4 10-10 11-16" fill="none" stroke="#ff7aa2" stroke-width="6.5" stroke-linecap="round" />
+              <circle cx="64.5" cy="44.5" r="4" fill="#ffdcc8" />
+            </g>
+            <ellipse cx="40" cy="39" rx="18" ry="17" fill="#ffdcc8" />
+            <path d="M21 35c2-11 10-17 19-17s17 6 19 17c-4-4-9-6-13-4-4-3-8-3-12 0-4-2-9 0-13 4z" fill="#4c2639" />
+            <path d="M29 24c4-2 8-2 12 0" fill="none" stroke="#78425c" stroke-width="2" stroke-linecap="round" opacity=".75" />
+            <circle cx="52" cy="27" r="2.7" fill="#d8bd8c" />
+            <ellipse cx="27.5" cy="43.5" rx="3.8" ry="2.1" fill="#ff85a1" opacity=".7" />
+            <ellipse cx="52.5" cy="43.5" rx="3.8" ry="2.1" fill="#ff85a1" opacity=".7" />
+            <g class="char-eyes">
+              <ellipse cx="32.5" cy="38" rx="2.9" ry="3.4" fill="#2a1126" />
+              <circle cx="31.5" cy="36.8" r="1.1" fill="#fff" />
+              <circle cx="33.5" cy="39.3" r=".55" fill="#fff" />
+              <ellipse cx="47.5" cy="38" rx="2.9" ry="3.4" fill="#2a1126" />
+              <circle cx="46.5" cy="36.8" r="1.1" fill="#fff" />
+              <circle cx="48.5" cy="39.3" r=".55" fill="#fff" />
+            </g>
+            <path d="M36.5 45.5q3.5 3.2 7 0" fill="none" stroke="#8a3d52" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+      <h2 class="lock-title">Locked with love</h2>
+      <p class="lock-sub" id="lockMsg">Enter our secret code to open</p>
+      <div class="lock-dots" id="lockDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="keypad" id="keypad">
+        <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+        <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+        <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+        <span></span><button data-key="0">0</button><button data-key="del" aria-label="Delete">⌫</button>
+      </div>
+      <p class="lock-hint">Hint: our special date ♡</p>
+    </div>
+  </div>
+  <div class="ambient" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="petal-layer" id="petals" aria-hidden="true"></div>
+  <header class="topbar" inert>
+    <a class="brand" href="#home" aria-label="Our story home"><span class="brand-mark">✳</span> OUR LITTLE UNIVERSE</a>
+    <div class="top-note">A keepsake made with love <span>✦</span></div>
+  </header>
+
+  <main inert>
+    <aside class="side-nav" id="sideNav" aria-label="Love letter pages"><span class="side-indicator"
+        aria-hidden="true"></span><button class="side-btn active" data-page="0" style="--n:0" aria-label="Cover"
+        aria-current="page"><span class="ico">✦</span><span class="lbl">Cover</span></button><button class="side-btn"
+        data-page="1" style="--n:1" aria-label="Letter"><span class="ico">✉</span><span
+          class="lbl">Letter</span></button><button class="side-btn" data-page="2" style="--n:2"
+        aria-label="Memories"><span class="ico">▣</span><span class="lbl">Memories</span></button><button
+        class="side-btn" data-page="3" style="--n:3" aria-label="Love notes"><span class="ico">❝</span><span
+          class="lbl">Love notes</span></button><button class="side-btn" data-page="4" style="--n:4"
+        aria-label="Shayari"><span class="ico">✿</span><span class="lbl">Shayari</span></button><button class="side-btn"
+        data-page="5" style="--n:5" aria-label="Always"><span class="ico">∞</span><span
+          class="lbl">Always</span></button></aside>
+
+    <section class="pages" aria-live="polite">
+      <article class="page active" id="page-0">
+        <div class="cover-copy">
+          <p class="kicker">A little keepsake for</p>
+          <h1>My Aroo<br><em>Sweetheart.</em></h1>
+          <p class="intro">A few pages, a thousand feelings,<br>and one very favorite person.</p>
+          <button class="primary-button start-button" data-go="1">Open your letter <span>↗</span></button>
+          <p class="tiny-note">made just for you <span>♡</span></p>
+        </div>
+        <div class="cover-art" aria-label="Illustration of a sealed letter">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div><span class="orbit-star star-a">✦</span><span
+            class="orbit-star star-b">✧</span>
+          <div class="moon"></div>
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
+            <div class="letter-peek">For my<br>favorite<br>person</div>
+            <div class="env-back"></div>
+            <div class="env-flap"></div>
+            <div class="env-front"></div>
+            <div class="wax-seal">♡</div>
+          </div>
+          <span class="art-caption">a message from my heart</span>
+        </div>
+        <div class="cover-footer"><span>ONE STORY · SIX LITTLE CHAPTERS</span><span>SCROLL OR TAP TO EXPLORE ↓</span>
+        </div>
+      </article>
+
+      <article class="page" id="page-1">
+        <div class="section-heading">
+          <p class="kicker">CHAPTER ONE · THE LETTER</p>
+          <h2>To my <em>favorite</em> person</h2>
+        </div>
+        <div class="letter-sheet">
+          <div class="sheet-stamp">♡</div>
+          <p class="salutation">My love,</p>
+          <p>I wish I could wrap up every little moment with you and keep it in my pocket. The silly jokes, the long
+            talks, the comfortable quiet, and the way you make an ordinary day feel like it has a little more light.</p>
+          <p>You make me feel understood, encouraged, and so lucky. Thank you for being exactly who you are, and for
+            letting me be myself beside you.</p>
+          <p>Whatever adventures come next, I hope we meet them hand in hand. You are my favorite hello, my safest
+            place, and the person I keep choosing.</p>
+          <p class="signoff">All my love, <span>♡</span></p><span class="sheet-date">TODAY, TOMORROW, ALWAYS</span>
+        </div>
+      </article>
+
+      <article class="page" id="page-2">
+        <div class="section-heading">
+          <p class="kicker">CHAPTER TWO · LITTLE TIME CAPSULE</p>
+          <h2>Our kind of <em>magic</em></h2>
+          <p class="heading-note">The small things are the big things.</p>
+        </div>
+        <div class="layout-tabs" role="tablist" aria-label="Photo layouts"><button class="lt active" data-layout="posts"
+            role="tab">Posts</button><button class="lt" data-layout="polaroid" role="tab">Polaroids</button><button
+            class="lt" data-layout="mosaic" role="tab">Mosaic</button><button class="lt" data-layout="film"
+            role="tab">Film strip</button><button class="lt" data-layout="profile" role="tab">Profile</button><button
+            class="lt" data-layout="scrapbook" role="tab">Scrapbook</button><button class="lt" data-layout="hearts"
+            role="tab">Hearts</button><button class="lt" data-layout="stack" role="tab">Card stack</button><button
+            class="lt" data-layout="timeline" role="tab">Timeline</button></div>
+        <div class="lay active" data-layout="posts">
+          <div class="ig-row">
+            <figure class="ig-post">
+              <div class="ig-head"><span class="ig-ring"><i>♡</i></span>
+                <div><b>our.little.universe</b><small>Where it all began</small></div><span class="ig-more"
+                  aria-hidden="true">•••</span>
+              </div>
+              <div class="ig-photo" style="--photo:url('images/photo1.png')"><span>YOUR PHOTO HERE</span></div>
+              <div class="ig-actions"><button class="ig-like" aria-label="Like"><svg>
+                    <use href="#i-heart" />
+                  </svg></button><svg>
+                  <use href="#i-comment" />
+                </svg><svg>
+                  <use href="#i-send" />
+                </svg><svg class="ig-save">
+                  <use href="#i-save" />
+                </svg></div>
+              <p class="ig-likes">Liked by <b>you</b> and <b>everyone who loves us</b></p>
+              <p class="ig-cap"><b>our.little.universe</b> the beginning ✨</p><small class="ig-time">TODAY ·
+                ALWAYS</small>
+            </figure>
+            <figure class="ig-post">
+              <div class="ig-head"><span class="ig-ring"><i>♡</i></span>
+                <div><b>our.little.universe</b><small>Our happy place</small></div><span class="ig-more"
+                  aria-hidden="true">•••</span>
+              </div>
+              <div class="ig-photo" style="--photo:url('images/photo2.png')"><span>YOUR PHOTO HERE</span></div>
+              <div class="ig-actions"><button class="ig-like" aria-label="Like"><svg>
+                    <use href="#i-heart" />
+                  </svg></button><svg>
+                  <use href="#i-comment" />
+                </svg><svg>
+                  <use href="#i-send" />
+                </svg><svg class="ig-save">
+                  <use href="#i-save" />
+                </svg></div>
+              <p class="ig-likes">Liked by <b>you</b> and <b>everyone who loves us</b></p>
+              <p class="ig-cap"><b>our.little.universe</b> our happy place 🌙</p><small class="ig-time">FOREVER
+                AGO</small>
+            </figure>
+            <figure class="ig-post">
+              <div class="ig-head"><span class="ig-ring"><i>♡</i></span>
+                <div><b>our.little.universe</b><small>Next adventure</small></div><span class="ig-more"
+                  aria-hidden="true">•••</span>
+              </div>
+              <div class="ig-photo" style="--photo:url('images/photo3.jpg')"><span>YOUR PHOTO HERE</span></div>
+              <div class="ig-actions"><button class="ig-like" aria-label="Like"><svg>
+                    <use href="#i-heart" />
+                  </svg></button><svg>
+                  <use href="#i-comment" />
+                </svg><svg>
+                  <use href="#i-send" />
+                </svg><svg class="ig-save">
+                  <use href="#i-save" />
+                </svg></div>
+              <p class="ig-likes">Liked by <b>you</b> and <b>everyone who loves us</b></p>
+              <p class="ig-cap"><b>our.little.universe</b> more to come ♡</p><small class="ig-time">COMING SOON</small>
+            </figure>
+          </div>
+        </div>
+        <div class="lay" data-layout="polaroid">
+          <div class="polaroids">
+            <figure class="polaroid" style="--r:-4deg">
+              <div class="ph" style="--photo:url('images/photo4.jpg')"></div>
+              <figcaption>first hello</figcaption>
+            </figure>
+            <figure class="polaroid" style="--r:3deg">
+              <div class="ph" style="--photo:url('images/photo5.jpg')"></div>
+              <figcaption>that day</figcaption>
+            </figure>
+            <figure class="polaroid" style="--r:-2deg">
+              <div class="ph" style="--photo:url('images/photo6.png')"></div>
+              <figcaption>us, always</figcaption>
+            </figure>
+            <figure class="polaroid" style="--r:5deg">
+              <div class="ph" style="--photo:url('images/photo7.png')"></div>
+              <figcaption>just because</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="lay" data-layout="mosaic">
+          <div class="mosaic">
+            <div class="ph m1" style="--photo:url('images/photo8.png')"></div>
+            <div class="ph m2" style="--photo:url('images/photo9.jpg')"></div>
+            <div class="ph m3" style="--photo:url('images/photo10.jpg')"></div>
+            <div class="ph m4" style="--photo:url('images/photo11.jpg')"></div>
+            <div class="ph m5" style="--photo:url('images/photo12.jpg')"></div>
+            <div class="ph m6" style="--photo:url('images/photo13.png')"></div>
+          </div>
+        </div>
+        <div class="lay" data-layout="film">
+          <div class="film">
+            <div class="frame">
+              <div class="ph" style="--photo:url('images/photo14.jpg')"></div><small>▸ 1A</small>
+            </div>
+            <div class="frame">
+              <div class="ph" style="--photo:url('images/photo15.jpg')"></div><small>▸ 2A</small>
+            </div>
+            <div class="frame">
+              <div class="ph" style="--photo:url('images/photo16.jpg')"></div><small>▸ 3A</small>
+            </div>
+            <div class="frame">
+              <div class="ph" style="--photo:url('images/photo1.png')"></div><small>▸ 4A</small>
+            </div>
+            <div class="frame">
+              <div class="ph" style="--photo:url('images/photo2.png')"></div><small>▸ 5A</small>
+            </div>
+            <div class="frame">
+              <div class="ph" style="--photo:url('images/photo3.jpg')"></div><small>▸ 6A</small>
+            </div>
+          </div>
+          <p class="swipe-note">swipe the film →</p>
+        </div>
+        <div class="lay" data-layout="profile">
+          <div class="profile">
+            <div class="pf-top"><span class="ig-ring big"><i>♡</i></span>
+              <div class="pf-stats">
+                <div><b>16</b><small>moments</small></div>
+                <div><b>∞</b><small>love</small></div>
+                <div><b>1</b><small>forever</small></div>
+              </div>
+            </div>
+            <p class="pf-bio"><b>our.little.universe</b><br>made with love ✨<br>for my favorite person</p>
+            <div class="hl"><span class="hl-item"><span class="ig-ring"><i>☾</i></span><small>Nights</small></span><span
+                class="hl-item"><span class="ig-ring"><i>✈</i></span><small>Trips</small></span><span
+                class="hl-item"><span class="ig-ring"><i>☕</i></span><small>Dates</small></span><span
+                class="hl-item"><span class="ig-ring"><i>♡</i></span><small>Us</small></span></div>
+            <div class="pf-grid">
+              <div class="ph" style="--photo:url('images/photo4.jpg')"></div>
+              <div class="ph" style="--photo:url('images/photo5.jpg')"></div>
+              <div class="ph" style="--photo:url('images/photo6.png')"></div>
+              <div class="ph" style="--photo:url('images/photo7.png')"></div>
+              <div class="ph" style="--photo:url('images/photo8.png')"></div>
+              <div class="ph" style="--photo:url('images/photo9.jpg')"></div>
+            </div>
+          </div>
+        </div>
+        <div class="lay" data-layout="scrapbook">
+          <div class="scrapbook">
+            <figure class="sb-card sb1">
+              <div class="ph" style="--photo:url('images/photo10.jpg')"></div>
+              <figcaption>golden hour</figcaption>
+            </figure>
+            <figure class="sb-card sb2">
+              <div class="ph" style="--photo:url('images/photo11.jpg')"></div>
+              <figcaption>favorite smile</figcaption>
+            </figure>
+            <div class="sb-note"><span>♡</span>
+              <p>Every frame holds a piece of my favorite story.</p>
+            </div>
+            <figure class="sb-card sb3">
+              <div class="ph" style="--photo:url('images/photo12.jpg')"></div>
+              <figcaption>little adventures</figcaption>
+            </figure>
+            <figure class="sb-card sb4">
+              <div class="ph" style="--photo:url('images/photo13.png')"></div>
+              <figcaption>forever kind of day</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="lay" data-layout="hearts">
+          <div class="hearts-grid">
+            <div class="h-item h-arch">
+              <div class="ph" style="--photo:url('images/photo14.jpg')"></div><span>01</span>
+            </div>
+            <div class="h-item h-heart">
+              <div class="ph" style="--photo:url('images/photo15.jpg')"></div><span>♡</span>
+            </div>
+            <div class="h-item h-arch">
+              <div class="ph" style="--photo:url('images/photo16.jpg')"></div><span>02</span>
+            </div>
+            <div class="h-item h-locket">
+              <div class="ph" style="--photo:url('images/photo1.png')"></div><span>03</span>
+            </div>
+            <div class="h-item h-locket">
+              <div class="ph" style="--photo:url('images/photo2.png')"></div><span>04</span>
+            </div>
+          </div>
+        </div>
+        <div class="lay" data-layout="stack">
+          <div class="stack-wrap">
+            <div class="photo-stack" id="photoStack" role="button" tabindex="0"
+              aria-label="Tap to flip through memories">
+              <figure class="stack-card">
+                <div class="ph" style="--photo:url('images/photo3.jpg')"></div>
+                <figcaption>01 · where it started</figcaption>
+              </figure>
+              <figure class="stack-card">
+                <div class="ph" style="--photo:url('images/photo4.jpg')"></div>
+                <figcaption>02 · my favorite laugh</figcaption>
+              </figure>
+              <figure class="stack-card">
+                <div class="ph" style="--photo:url('images/photo5.jpg')"></div>
+                <figcaption>03 · late night talks</figcaption>
+              </figure>
+              <figure class="stack-card">
+                <div class="ph" style="--photo:url('images/photo6.png')"></div>
+                <figcaption>04 · just the two of us</figcaption>
+              </figure>
+              <figure class="stack-card">
+                <div class="ph" style="--photo:url('images/photo7.png')"></div>
+                <figcaption>05 · always &amp; forever</figcaption>
+              </figure>
+            </div>
+            <p class="swipe-note">tap the stack to flip through memories ↻</p>
+          </div>
+        </div>
+        <div class="lay" data-layout="timeline">
+          <div class="timeline">
+            <div class="tl-item"><span class="tl-dot">✦</span>
+              <div class="tl-card">
+                <div class="ph" style="--photo:url('images/photo8.png')"></div>
+                <div class="tl-meta"><small>CHAPTER 01</small><b>The day we met</b></div>
+              </div>
+            </div>
+            <div class="tl-item"><span class="tl-dot">♡</span>
+              <div class="tl-card">
+                <div class="ph" style="--photo:url('images/photo9.jpg')"></div>
+                <div class="tl-meta"><small>CHAPTER 02</small><b>Our first favorite memory</b></div>
+              </div>
+            </div>
+            <div class="tl-item"><span class="tl-dot">☾</span>
+              <div class="tl-card">
+                <div class="ph" style="--photo:url('images/photo10.jpg')"></div>
+                <div class="tl-meta"><small>CHAPTER 03</small><b>Quiet evenings together</b></div>
+              </div>
+            </div>
+            <div class="tl-item"><span class="tl-dot">∞</span>
+              <div class="tl-card">
+                <div class="ph" style="--photo:url('images/photo11.jpg')"></div>
+                <div class="tl-meta"><small>CHAPTER 04</small><b>Every page to come</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="memory-grid">
+          <div class="memory-card"><span class="memory-icon">✳</span>
+            <h3>That first laugh</h3>
+            <p>The moment I realized I could listen to you forever.</p>
+          </div>
+          <div class="memory-card memory-dark"><span class="memory-icon">☾</span>
+            <h3>Our long talks</h3>
+            <p>One story turns into ten, and suddenly it is way past bedtime.</p>
+          </div>
+          <div class="memory-card"><span class="memory-icon">♡</span>
+            <h3>The little things</h3>
+            <p>Your smile across the room. Your hand finding mine. The everyday us.</p>
+          </div>
+        </div>
+        <p class="edit-hint">To add a photo, put your image in the <code>images/</code> folder and add
+          <code>style="--photo:url('images/your-photo.jpg')"</code> on any photo frame (<code>.ph</code> or
+          <code>.ig-photo</code>) in <code>index.html</code>.
+        </p>
+      </article>
+
+      <article class="page" id="page-3">
+        <div class="section-heading">
+          <p class="kicker">CHAPTER THREE · LITTLE REMINDERS</p>
+          <h2>Things I love <em>about you</em></h2>
+        </div>
+        <div class="quote-layout">
+          <div class="quote-feature"><span class="quote-mark">“</span>
+            <blockquote>You make the ordinary feel like my favorite place to be.</blockquote><span
+              class="quote-credit">— a note from me to you</span>
+            <div class="quote-controls"><button id="prevQuote" aria-label="Previous quote">←</button><span
+                id="quoteCount">01 / 04</span><button id="nextQuote" aria-label="Next quote">→</button></div>
+          </div>
+          <div class="love-list">
+            <p><span>01</span> You make me laugh when I need it most.</p>
+            <p><span>02</span> You listen with your whole heart.</p>
+            <p><span>03</span> Being beside you feels like home.</p>
+            <p><span>04</span> You are my favorite person to tell everything to.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="page" id="page-4">
+        <div class="section-heading">
+          <p class="kicker">CHAPTER FOUR · KUCH DIL SE</p>
+          <h2>A little <em>shayari</em></h2>
+          <p class="heading-note">Roman Urdu, just for you.</p>
+        </div>
+        <div class="poetry-card"><span class="poetry-flower">✿</span>
+          <p class="poetry-line">Tum paas ho to dil ko qarar aa hi jata hai,</p>
+          <p class="poetry-line">Har din tumhari muskurahat se saj jata hai.</p>
+          <div class="poetry-divider">✦ &nbsp; ✦ &nbsp; ✦</div>
+          <p class="poetry-line">Meri har dua mein bas tumhara naam rahe,</p>
+          <p class="poetry-line">Mera har kal tumhare saath shaam rahe.</p><span class="poetry-meaning">When you are
+            near, my heart finds its peace.<br>Your smile brings a little beauty to every day.<br>May your name live in
+            every prayer I make,<br>and may every tomorrow bring us together.</span><span class="poetry-sign">— sirf
+            tumhare liye ♡</span>
+        </div>
+        <p class="poetry-footnote">A few simple lines, from my heart to yours.</p>
+      </article>
+
+      <article class="page final-page" id="page-5">
+        <div class="final-glow"></div>
+        <div class="final-content">
+          <p class="kicker">CHAPTER FIVE · NOT THE END</p><span class="final-heart">♡</span>
+          <h2>Here's to all<br>the <em>pages ahead.</em></h2>
+          <p>I love the story we are writing.<br>And I love that I get to write it with you.</p>
+          <section class="puzzle-box" id="puzzleBox" aria-label="Memory puzzle">
+            <div class="puzzle-head">
+              <span class="puzzle-tag">MINI CHALLENGE · ONE LAST TEST</span>
+              <h3>Put <em>us</em> back together 🤭</h3>
+              <p class="puzzle-quip" id="puzzleQuip">Tap two pieces to swap. Over 10 swaps = you owe me ice cream 🍦</p>
+            </div>
+            <div class="puzzle-board-wrap">
+              <div class="puzzle-board" id="puzzleBoard" role="group" aria-label="3 by 3 photo swap puzzle"></div>
+              <div class="puzzle-peek-overlay" id="puzzlePeekOverlay" aria-hidden="true"></div>
+            </div>
+            <div class="puzzle-bar">
+              <span class="puzzle-stats">Swaps: <b id="puzzleMoves">0</b></span>
+              <div class="puzzle-btns">
+                <button type="button" class="puzzle-btn" id="puzzlePeekBtn">Peek 👀</button>
+                <button type="button" class="puzzle-btn" id="puzzleResetBtn">Shuffle ↻</button>
+              </div>
+            </div>
+            <div class="puzzle-win" id="puzzleWin" hidden>
+              <span class="win-badge">🎉 CONGRATULATIONS, FAVORITE HUMAN!</span>
+              <p class="win-sub" id="puzzleWinSub"></p>
+              <blockquote class="win-quote">“No matter how mixed up life ever gets, every piece of my favorite story still leads right back to you.”</blockquote>
+              <span class="win-sign">— officially certified best person ever ♡</span>
+              <button type="button" class="puzzle-btn win-replay" id="puzzleReplayBtn">Play again ↻</button>
+            </div>
+          </section>
+          <div class="forever-line"><span></span> ALWAYS YOURS <span></span></div><button
+            class="primary-button replay-button" data-go="0">Read it again <span>↻</span></button>
+          <p class="tiny-note">with love, from your person</p>
+          <p class="made-by">Made by your Bestfriend <b>Ruttab Khan</b></p>
+        </div>
+      </article>
+    </section>
+    <div class="page-controls"><button id="backButton" disabled>← <span>Back</span></button><span
+        id="pageLabel">COVER</span><button id="nextButton"><span>Next</span> →</button></div>
+  </main>
+  <footer class="site-footer"><span>MADE WITH LOVE</span><span>✦</span><span>KEEP THIS LITTLE CORNER OF US</span>
+  </footer>
+</body>
+
+</html>
